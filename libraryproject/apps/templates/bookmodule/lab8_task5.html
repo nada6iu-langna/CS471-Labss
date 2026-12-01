@@ -1,0 +1,34 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<h2>Lab 8 - Task 5: Book Statistics</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Statistic</th>
+        <th>Value</th>
+    </tr>
+    <tr>
+        <td>Number of Books</td>
+        <td>{{ total_books }}</td>
+    </tr>
+    <tr>
+        <td>Total Price</td>
+        <td>{{ total_price }}</td>
+    </tr>
+    <tr>
+        <td>Average Price</td>
+        <td>{{ average_price|floatformat:2 }}</td>
+    </tr>
+    <tr>
+        <td>Maximum Price</td>
+        <td>{{ max_price }}</td>
+    </tr>
+    <tr>
+        <td>Minimum Price</td>
+        <td>{{ min_price }}</td>
+    </tr>
+</table>
+
+{% endblock content %}

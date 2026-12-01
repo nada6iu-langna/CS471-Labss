@@ -1,0 +1,22 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<h2>Lab 8 - Task 7: Number of Students in Each City</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>City</th>
+        <th>Number of Students</th>
+    </tr>
+
+    {% for city in cities %}
+    <tr>
+        <td>{{ city.city }}</td>
+        <td>{{ city.student_count }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock content %}

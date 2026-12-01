@@ -1,0 +1,24 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<h2>Lab 9 - Task 3: Oldest Book per Publisher</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Publisher Name</th>
+        <th>Oldest Book</th>
+        <th>Publication Date</th>
+    </tr>
+
+    {% for publisher in publishers %}
+    <tr>
+        <td>{{ publisher.name }}</td>
+        <td>{{ publisher.oldest_title }}</td>
+        <td>{{ publisher.oldest_date|date:"Y-m-d" }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock content %}

@@ -1,0 +1,36 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<h2>Lab 9 - Task 5: Highly Rated Books</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Publisher Name</th>
+        <th>Highly Rated Books Count</th>
+        <th>Book Title</th>
+        <th>Quantity</th>
+    </tr>
+
+    {% for publisher in publishers %}
+    <tr>
+        <td>{{ publisher.name }}</td>
+        <td>{{ publisher.high_rated_count }}</td>
+
+        <td>
+            {% for book in publisher.high_rated_books %}
+                {{ book.title }}<br>
+            {% endfor %}
+        </td>
+
+        <td>
+            {% for book in publisher.high_rated_books %}
+                {{ book.quantity }}<br>
+            {% endfor %}
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock content %}

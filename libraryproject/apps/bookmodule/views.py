@@ -14,6 +14,10 @@ from apps.bookmodule.forms import BookForm, StudentForm, Student2Form
 from apps.bookmodule.models import Student2, Address2
 from apps.bookmodule.models import Product
 from apps.bookmodule.forms import ProductForm
+from django.shortcuts import render, redirect
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 
 def index(request):
     name = request.GET.get("name") or "world!"
@@ -337,13 +341,15 @@ def deletebook_part2(request, id):
     return render(request, 'bookmodule/lab10_part2_deletebook.html', {
         'book': book
     })
-
 # Lab 11 - Task 1: List Students
+@login_required
 def liststudents(request):
     students = Student.objects.all()
     return render(request, 'bookmodule/lab11_task1_liststudents.html', {'students': students})
 
+
 # Lab 11 - Task 1: Add Student
+@login_required
 def addstudent(request):
     if request.method == "POST":
         form = StudentForm(request.POST)
@@ -355,13 +361,14 @@ def addstudent(request):
 
     return render(request, 'bookmodule/lab11_task1_addstudent.html', {'form': form})
 
+
 # Lab 11 - Task 1: Edit Student
+@login_required
 def editstudent(request, id):
     student = get_object_or_404(Student, id=id)
 
     if request.method == "POST":
         form = StudentForm(request.POST, instance=student)
-
         if form.is_valid():
             form.save()
             return redirect('books.lab11_task1_liststudents')
@@ -370,7 +377,9 @@ def editstudent(request, id):
 
     return render(request, 'bookmodule/lab11_task1_editstudent.html', {'form': form})
 
+
 # Lab 11 - Task 1: Delete Student
+@login_required
 def deletestudent(request, id):
     student = get_object_or_404(Student, id=id)
 
@@ -379,18 +388,18 @@ def deletestudent(request, id):
         return redirect('books.lab11_task1_liststudents')
 
     return render(request, 'bookmodule/lab11_task1_deletestudent.html', {'student': student})
-
-
 # Lab 11 - Task 2: List Students
+@login_required
 def liststudents_task2(request):
     students = Student2.objects.all()
     return render(request, 'bookmodule/lab11_task2_liststudents.html', {'students': students})
 
+
 # Lab 11 - Task 2: Add Student
+@login_required
 def addstudent_task2(request):
     if request.method == "POST":
         form = Student2Form(request.POST)
-
         if form.is_valid():
             form.save()
             return redirect('books.lab11_task2_liststudents')
@@ -398,13 +407,15 @@ def addstudent_task2(request):
         form = Student2Form()
 
     return render(request, 'bookmodule/lab11_task2_addstudent.html', {'form': form})
+
+
 # Lab 11 - Task 2: Edit Student
+@login_required
 def editstudent_task2(request, id):
     student = get_object_or_404(Student2, id=id)
 
     if request.method == "POST":
         form = Student2Form(request.POST, instance=student)
-
         if form.is_valid():
             form.save()
             return redirect('books.lab11_task2_liststudents')
@@ -413,7 +424,9 @@ def editstudent_task2(request, id):
 
     return render(request, 'bookmodule/lab11_task2_editstudent.html', {'form': form})
 
+
 # Lab 11 - Task 2: Delete Student
+@login_required
 def deletestudent_task2(request, id):
     student = get_object_or_404(Student2, id=id)
 
@@ -422,14 +435,15 @@ def deletestudent_task2(request, id):
         return redirect('books.lab11_task2_liststudents')
 
     return render(request, 'bookmodule/lab11_task2_deletestudent.html', {'student': student})
-
 # Lab 11 - Task 3: List Products
+@login_required
 def listproducts(request):
     products = Product.objects.all()
     return render(request, 'bookmodule/lab11_task3_listproducts.html', {'products': products})
 
 
 # Lab 11 - Task 3: Add Product
+@login_required
 def addproduct(request):
     if request.method == "POST":
         form = ProductForm(request.POST, request.FILES)
@@ -441,7 +455,9 @@ def addproduct(request):
 
     return render(request, 'bookmodule/lab11_task3_addproduct.html', {'form': form})
 
+
 # Lab 11 - Task 3: Edit Product
+@login_required
 def editproduct(request, id):
     product = get_object_or_404(Product, id=id)
 
@@ -455,7 +471,9 @@ def editproduct(request, id):
 
     return render(request, 'bookmodule/lab11_task3_editproduct.html', {'form': form})
 
+
 # Lab 11 - Task 3: Delete Product
+@login_required
 def deleteproduct(request, id):
     product = get_object_or_404(Product, id=id)
 

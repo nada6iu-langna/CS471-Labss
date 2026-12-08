@@ -137,3 +137,7 @@ MAILERS = {
 # Media Files
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'apps/media'
+# Lab 12 - Authentication Settings
+LOGIN_URL = '/users/login'
+LOGIN_REDIRECT_URL = '/books/lab11_task1/liststudents'
+LOGOUT_REDIRECT_URL = '/users/login'

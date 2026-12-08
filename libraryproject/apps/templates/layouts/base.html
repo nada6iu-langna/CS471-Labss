@@ -12,13 +12,17 @@
     <meta charset="UTF-8">
 
     <link rel="icon" href="{% static 'qu-icon.png' %}">
-    <link rel="stylesheet" href="{% static 'styles.css' %}">
-
+<link rel="stylesheet" href="{% static 'styles.css' %}?v=2">
     {% block stylesheets %}{% endblock stylesheets %}
 </head>
 
 <body>
     {% include "includes/header.html" %}
+    {% if messages %}
+    {% for message in messages %}
+        <p class="{{ message.tags }}">{{ message }}</p>
+    {% endfor %}
+{% endif %}
 
     {% block content %}
     {% endblock content %}

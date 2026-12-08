@@ -17,3 +17,21 @@
 .topnav a.active {
     color: #008CBA;
 }
+
+/* Lab 12 - Messages */
+
+p.success {
+    color: green;
+    background-color: #e8f5e9;
+    padding: 12px;
+    border: 1px solid green;
+    border-radius: 5px;
+}
+
+p.error {
+    color: red;
+    background-color: #ffebee;
+    padding: 12px;
+    border: 1px solid red;
+    border-radius: 5px;
+}

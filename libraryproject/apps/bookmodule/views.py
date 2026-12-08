@@ -7,7 +7,10 @@ from django.http import HttpResponse
 from django.db.models import Q
 from django.db.models import Count, Sum, Avg, Max, Min
 from apps.bookmodule.models import Book, Student, Address
-
+from django.shortcuts import redirect
+from django.utils import timezone
+from django.shortcuts import get_object_or_404
+from apps.bookmodule.forms import BookForm
 
 def index(request):
     name = request.GET.get("name") or "world!"
@@ -230,4 +233,104 @@ def lab9_task6(request):
 
     return render(request, 'bookmodule/lab9_task6.html', {
         'publishers': publishers
+    })
+# Lab 10 - Part 1 - Task 1
+def listbooks(request):
+    books = Book.objects.all()
+
+    return render(request, 'bookmodule/lab10_part1_listbooks.html', {
+        'books': books
+    })
+# Lab 10 - Part 1 - Task 2
+def addbook(request):
+    if request.method == "POST":
+        Book.objects.create(
+            title=request.POST.get('title'),
+            author=request.POST.get('author'),
+            price=request.POST.get('price'),
+            edition=request.POST.get('edition'),
+            pubdate=timezone.now()
+        )
+
+        return redirect('books.listbooks')
+
+    return render(request, 'bookmodule/lab10_part1_addbook.html')
+# Lab 10 - Part 1 - Task 3
+def editbook(request, id):
+    book = get_object_or_404(Book, id=id)
+
+    if request.method == "POST":
+        book.title = request.POST.get('title')
+        book.author = request.POST.get('author')
+        book.price = request.POST.get('price')
+        book.edition = request.POST.get('edition')
+
+        book.save()
+
+        return redirect('books.listbooks')
+
+    return render(request, 'bookmodule/lab10_part1_editbook.html', {
+        'book': book
+    })
+# Lab 10 - Part 1 - Task 4
+def deletebook(request, id):
+    book = get_object_or_404(Book, id=id)
+
+    if request.method == "POST":
+        book.delete()
+        return redirect('books.listbooks')
+
+    return render(request, 'bookmodule/lab10_part1_deletebook.html', {
+        'book': book
+    })
+# Lab 10 - Part 2 - List Books
+def listbooks_part2(request):
+    books = Book.objects.all()
+
+    return render(request, 'bookmodule/lab10_part2_listbooks.html', {
+        'books': books
+    })
+# Lab 10 - Part 2 - Add Book
+def addbook_part2(request):
+    if request.method == "POST":
+        form = BookForm(request.POST)
+
+        if form.is_valid():
+            book = form.save(commit=False)
+            book.pubdate = timezone.now()
+            book.save()
+
+            return redirect('books.listbooks_part2')
+    else:
+        form = BookForm()
+
+    return render(request, 'bookmodule/lab10_part2_addbook.html', {
+        'form': form
+    })
+# Lab 10 - Part 2 - Edit Book
+def editbook_part2(request, id):
+    book = get_object_or_404(Book, id=id)
+
+    if request.method == "POST":
+        form = BookForm(request.POST, instance=book)
+
+        if form.is_valid():
+            form.save()
+            return redirect('books.listbooks_part2')
+    else:
+        form = BookForm(instance=book)
+
+    return render(request, 'bookmodule/lab10_part2_editbook.html', {
+        'form': form
+    })
+# Lab 10 - Part 2 - Delete Book
+def deletebook_part2(request, id):
+    book = get_object_or_404(Book, id=id)
+
+    if request.method == "POST":
+        book.delete()
+        return redirect('books.listbooks_part2')
+
+    return render(request, 'bookmodule/lab10_part2_deletebook.html', {
+        'book': book
     })

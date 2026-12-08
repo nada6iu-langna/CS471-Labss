@@ -1,0 +1,44 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<h1>List of Products</h1>
+
+<a href="{% url 'books.lab11_task3_addproduct' %}">Add Product</a>
+
+<br><br>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Description</th>
+        <th>Image</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for product in products %}
+    <tr>
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.price }}</td>
+        <td>{{ product.description }}</td>
+
+        <td>
+            {% if product.image %}
+                <img src="{{ product.image.url }}" width="100">
+            {% endif %}
+        </td>
+
+        <td>
+            <a href="{% url 'books.lab11_task3_editproduct' product.id %}">Edit</a>
+            |
+            <a href="{% url 'books.lab11_task3_deleteproduct' product.id %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}

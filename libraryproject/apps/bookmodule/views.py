@@ -10,7 +10,10 @@ from apps.bookmodule.models import Book, Student, Address
 from django.shortcuts import redirect
 from django.utils import timezone
 from django.shortcuts import get_object_or_404
-from apps.bookmodule.forms import BookForm
+from apps.bookmodule.forms import BookForm, StudentForm, Student2Form
+from apps.bookmodule.models import Student2, Address2
+from apps.bookmodule.models import Product
+from apps.bookmodule.forms import ProductForm
 
 def index(request):
     name = request.GET.get("name") or "world!"
@@ -334,3 +337,130 @@ def deletebook_part2(request, id):
     return render(request, 'bookmodule/lab10_part2_deletebook.html', {
         'book': book
     })
+
+# Lab 11 - Task 1: List Students
+def liststudents(request):
+    students = Student.objects.all()
+    return render(request, 'bookmodule/lab11_task1_liststudents.html', {'students': students})
+
+# Lab 11 - Task 1: Add Student
+def addstudent(request):
+    if request.method == "POST":
+        form = StudentForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('books.lab11_task1_liststudents')
+    else:
+        form = StudentForm()
+
+    return render(request, 'bookmodule/lab11_task1_addstudent.html', {'form': form})
+
+# Lab 11 - Task 1: Edit Student
+def editstudent(request, id):
+    student = get_object_or_404(Student, id=id)
+
+    if request.method == "POST":
+        form = StudentForm(request.POST, instance=student)
+
+        if form.is_valid():
+            form.save()
+            return redirect('books.lab11_task1_liststudents')
+    else:
+        form = StudentForm(instance=student)
+
+    return render(request, 'bookmodule/lab11_task1_editstudent.html', {'form': form})
+
+# Lab 11 - Task 1: Delete Student
+def deletestudent(request, id):
+    student = get_object_or_404(Student, id=id)
+
+    if request.method == "POST":
+        student.delete()
+        return redirect('books.lab11_task1_liststudents')
+
+    return render(request, 'bookmodule/lab11_task1_deletestudent.html', {'student': student})
+
+
+# Lab 11 - Task 2: List Students
+def liststudents_task2(request):
+    students = Student2.objects.all()
+    return render(request, 'bookmodule/lab11_task2_liststudents.html', {'students': students})
+
+# Lab 11 - Task 2: Add Student
+def addstudent_task2(request):
+    if request.method == "POST":
+        form = Student2Form(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('books.lab11_task2_liststudents')
+    else:
+        form = Student2Form()
+
+    return render(request, 'bookmodule/lab11_task2_addstudent.html', {'form': form})
+# Lab 11 - Task 2: Edit Student
+def editstudent_task2(request, id):
+    student = get_object_or_404(Student2, id=id)
+
+    if request.method == "POST":
+        form = Student2Form(request.POST, instance=student)
+
+        if form.is_valid():
+            form.save()
+            return redirect('books.lab11_task2_liststudents')
+    else:
+        form = Student2Form(instance=student)
+
+    return render(request, 'bookmodule/lab11_task2_editstudent.html', {'form': form})
+
+# Lab 11 - Task 2: Delete Student
+def deletestudent_task2(request, id):
+    student = get_object_or_404(Student2, id=id)
+
+    if request.method == "POST":
+        student.delete()
+        return redirect('books.lab11_task2_liststudents')
+
+    return render(request, 'bookmodule/lab11_task2_deletestudent.html', {'student': student})
+
+# Lab 11 - Task 3: List Products
+def listproducts(request):
+    products = Product.objects.all()
+    return render(request, 'bookmodule/lab11_task3_listproducts.html', {'products': products})
+
+
+# Lab 11 - Task 3: Add Product
+def addproduct(request):
+    if request.method == "POST":
+        form = ProductForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('books.lab11_task3_listproducts')
+    else:
+        form = ProductForm()
+
+    return render(request, 'bookmodule/lab11_task3_addproduct.html', {'form': form})
+
+# Lab 11 - Task 3: Edit Product
+def editproduct(request, id):
+    product = get_object_or_404(Product, id=id)
+
+    if request.method == "POST":
+        form = ProductForm(request.POST, request.FILES, instance=product)
+        if form.is_valid():
+            form.save()
+            return redirect('books.lab11_task3_listproducts')
+    else:
+        form = ProductForm(instance=product)
+
+    return render(request, 'bookmodule/lab11_task3_editproduct.html', {'form': form})
+
+# Lab 11 - Task 3: Delete Product
+def deleteproduct(request, id):
+    product = get_object_or_404(Product, id=id)
+
+    if request.method == "POST":
+        product.delete()
+        return redirect('books.lab11_task3_listproducts')
+
+    return render(request, 'bookmodule/lab11_task3_deleteproduct.html', {'product': product})

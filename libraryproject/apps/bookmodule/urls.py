@@ -41,4 +41,19 @@ path('lab9_part2/listbooks', views.listbooks_part2, name='books.listbooks_part2'
 path('lab9_part2/addbook', views.addbook_part2, name='books.addbook_part2'),
 path('lab9_part2/editbook/<int:id>', views.editbook_part2, name='books.editbook_part2'),
 path('lab9_part2/deletebook/<int:id>', views.deletebook_part2, name='books.deletebook_part2'),
+# Lab 11 - Task 1
+path('lab11_task1/liststudents', views.liststudents, name='books.lab11_task1_liststudents'),
+path('lab11_task1/addstudent', views.addstudent, name='books.lab11_task1_addstudent'),
+path('lab11_task1/editstudent/<int:id>', views.editstudent, name='books.lab11_task1_editstudent'),
+path('lab11_task1/deletestudent/<int:id>', views.deletestudent, name='books.lab11_task1_deletestudent'),
+# Lab 11 - Task 2
+path('lab11_task2/liststudents', views.liststudents_task2, name='books.lab11_task2_liststudents'),
+path('lab11_task2/addstudent', views.addstudent_task2, name='books.lab11_task2_addstudent'),
+path('lab11_task2/editstudent/<int:id>', views.editstudent_task2, name='books.lab11_task2_editstudent'),
+path('lab11_task2/deletestudent/<int:id>', views.deletestudent_task2, name='books.lab11_task2_deletestudent'),
+# Lab 11 - Task 3
+path('lab11_task3/listproducts', views.listproducts, name='books.lab11_task3_listproducts'),
+path('lab11_task3/addproduct', views.addproduct, name='books.lab11_task3_addproduct'),
+path('lab11_task3/editproduct/<int:id>', views.editproduct, name='books.lab11_task3_editproduct'),
+path('lab11_task3/deleteproduct/<int:id>', views.deleteproduct, name='books.lab11_task3_deleteproduct'),
 ]

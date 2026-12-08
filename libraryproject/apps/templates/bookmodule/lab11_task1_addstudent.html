@@ -1,0 +1,17 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<h1>Add Student</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Add Student</button>
+
+    <a href="{% url 'books.lab11_task1_liststudents' %}">Cancel</a>
+</form>
+
+{% endblock %}
